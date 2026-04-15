@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -49,6 +50,7 @@
 }
 
 :root {
+  /* White/light theme (base) */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -84,6 +86,7 @@
 }
 
 .dark {
+  /* Dark theme (optional but kept for completeness) */
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -127,4 +130,70 @@
   html {
     @apply font-sans;
   }
+}
+
+/* ========== GLASSMORPHISM & WHITE DASHBOARD EXTENSIONS ========== */
+@layer components {
+  /* Glass card – soft, translucent, white-based */
+  .glass-card {
+    @apply bg-white/50 backdrop-blur-md border border-white/60 rounded-2xl shadow-sm;
+    transition: all 0.2s ease;
+  }
+  .glass-card:hover {
+    @apply bg-white/70 shadow-md border-white/80;
+    transform: translateY(-2px);
+  }
+
+  /* Heavier glass for sidebars / modals */
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-xl border border-white/50 shadow-lg;
+  }
+
+  /* Glass navigation bar */
+  .glass-nav {
+    @apply bg-white/40 backdrop-blur-lg border-b border-white/50;
+  }
+
+  /* Statistic tile with extra glow */
+  .glass-stat {
+    @apply bg-white/45 backdrop-blur-md border border-white/60 rounded-xl p-4 shadow-sm transition-all hover:bg-white/65 hover:shadow-md;
+  }
+
+  /* Frosted input fields */
+  .glass-input {
+    @apply bg-white/40 backdrop-blur-sm border border-white/60 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-white/80 focus:border-transparent;
+  }
+
+  /* Sidebar specific glass (white) */
+  .glass-sidebar {
+    @apply bg-white/60 backdrop-blur-xl border-r border-white/60 shadow-xl;
+  }
+
+  /* Dashboard background with subtle white gradient */
+  .dashboard-bg {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  /* Optional: decorative blurred blobs for extra glass depth */
+  .glass-blob {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(255,255,245,0.6), rgba(230,240,255,0.2));
+    filter: blur(80px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Custom utility to force white theme even when system prefers dark */
+:root {
+  color-scheme: light;
+}
+/* Ensure .dark class is never applied by default if you want pure white dashboard */
+/* If you want to disable dark mode entirely, you can override: */
+body:not(.dark) {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
 }
